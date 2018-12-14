@@ -1,8 +1,7 @@
-
-Table of Contents
-
-# Dependencies
-* Window Management and Context Creation
-* GLEW
-* Math Library
+__TOC__
+=Dependencies=
+===[[Context and Window Creation]]===
+===[[GLEW]]===
+===[[Math Library]]===
+===[[Image Library]]===
 
