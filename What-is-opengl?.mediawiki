@@ -7,7 +7,7 @@ OpenGL was made by [https://www.khronos.org/ Khronos Group] in June 30, 1992 for
 =What is OpenGL?=
 [https://www.opengl.org/ OpenGL] is a graphics library API, which goes one step up from Vulkan and two steps above hardware interaction. It is a state-based library, which means things happen in the context of whatever the engine is programmed to, at the time you tell it to do something. Think of it as switching modes on and off.
 
-==Which version should I use?==
+=Which version should I use?=
 Deprecated OpenGL ends at OpenGL version 3.2 and the current version is at least 4.5, however, all graphics cards are made different, loaded with different versions of OpenGL. Therefore, all graphics cards support different things especially when it comes to manufacturer specific extensions on the API (common-method hardware-accelerated offloading, backwards compatibility, kernel driver software implementations of newer-version hardware-accelerated features for compatibility). OpenGL provides both the deprecated and the latest-of-hardware versions. There are 3 states of a selected OpenGL version called profiles: Debug, Core, and Compatibility.
 * Debug is for development
 * Core is for deployment
@@ -17,13 +17,14 @@ The newer the OpenGL version, the more performance, robustness, and beauty you g
 
 When in doubt, stick to things supported in OpenGL 3.2 at least with a compatibility or core profile and upgrade the version as you need it.
 
-==How do I use it?==
+=How do I use it?=
 This depends on the Operating System that you are using. For Windows, they only give you the library up to like 1.1. For Linux, you bathe in multiple versions of OpenGL, usually suffixed with mesa in the package name. Windows users require a method for getting the rest of the API, knowledge of hundreds of preprocessor macros down to the specific numeric value they contain, and also context creation. Linux users are spoon-fed this. This is why libraries such as GLEW are implemented, as it is called `openGL Extension Wrangler` which has the numbers macro'd, functions enumerated and ability to fetch them, and support for if'ing to see if you can use said function.
 
 The library is only half the work. You will need an operating-system dependent window for drawing to. You will also need a context, which is basically a C `struct init` function or in C++ words `new object`. [https://www.opengl.org/discussion_boards/showthread.php/130955-what-is-a-context This] explains a context pretty well. While writing a window for windows using classes, etc is 'fun' there exists libraries whom accelerate this process. Some available options can be found [https://www.opengl.org/resources/libraries/windowtoolkits/ here], but I use [https://www.glfw.org/ GLFW]. Some even use [https://www.libsdl.org/ SDL].
 
 The math library you use should provide support for matrix and vector maths. The one I have been using is 2k lines long and supports both doubles and floats, but is very slow because it just does the math without extra acceleration. Don't use your own crappy matrix and vector maths library you cobbled together. A good one to use for C++ is [https://glm.g-truc.net/0.9.9/index.html GLM] or alternatively [https://github.com/juj/MathGeoLib MathGeoLib]. For C, you can use the mathlib by Alexis Naveros via [https://pastebin.com/t1KLWbk6 mathlib.c] and [https://pastebin.com/t1KLWbk6 mathlib.h].
 
+=Final words=
 Once you have the math, window, and opengl loader libraries, you can continue this tutorial. This tutorial will use these:
 * [https://glm.g-truc.net/0.9.9/index.html GLM]
 * [https://www.glfw.org/ GLFW]
