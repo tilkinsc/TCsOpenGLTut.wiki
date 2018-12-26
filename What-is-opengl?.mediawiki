@@ -1,4 +1,4 @@
-[[TCsOpenGLTut|Home]] / [[What is opengl?_Discuss|Discuss]] / [[What is opengl?_Ask|Ask]]
+[[Home]] / [[What is opengl?_Discuss|Discuss]] / [[What is opengl?_Ask|Ask]]
 __TOC__
 
 =Who is OpenGL?=
