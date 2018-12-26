@@ -63,3 +63,143 @@ You should link against `libglfw3.a` for best results.
 
 =Linux=
 Use your package manager instead.
+
+=Test Program=
+Use the following test program. No matter how you set up your headers (globally or project) this should still work.
+
+Screen Shot: http://prntscr.com/lzozkg
+
+```C++
+
+#include <iostream>
+#include <fstream>
+
+#include <GL/glew.h>
+#include <GLFW/glfw3.h>
+
+#include <glm/glm.hpp>
+#include <glm/ext.hpp>
+
+using namespace std;
+using namespace glm;
+
+
+void glfw_error_callback(int error, const char* desc) {
+	fprintf(stderr, "GLFW Error: %s\n", desc);
+}
+
+void APIENTRY ogl_debug_error_callback(GLenum source, GLenum type, GLuint id, GLenum severity, GLsizei length, const GLchar* message, const void* userParam) {
+	fprintf(stderr, "OpenGL error with source %d type %d id %d of severity %d. Got length %d message: %s\n", source, type, id, severity, length, message);
+}
+
+int main(int args, char** argv) {
+	
+	if(!glfwInit()) {
+		puts("GLFW could not initialize.");
+		return 1;
+	}
+	glfwSetErrorCallback(glfw_error_callback);
+	
+	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT,	GLFW_TRUE);
+	glfwWindowHint(GLFW_OPENGL_PROFILE,			GLFW_OPENGL_CORE_PROFILE);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR,	4);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR,	0);
+	glfwWindowHint(GLFW_RESIZABLE,				GLFW_FALSE);
+	
+	glfwWindowHint(GLFW_SAMPLES, 16);
+	
+	GLFWwindow* glfw_window;
+	glfw_window = glfwCreateWindow(800, 600, "Test Case", 0, 0);
+	glfwMakeContextCurrent(glfw_window);
+	glfwSwapInterval(1);
+	
+	glewExperimental = 1;
+	if(glewInit() != GLEW_OK) {
+		puts("GLEW could not initialize.");
+		return 1;
+	}
+	
+	cout << "We are running OpenGL Version: " << glGetString(GL_VERSION) << endl;
+	cout << "Our vendor is: " << glGetString(GL_VENDOR) << endl;
+	cout << "Our renderer is called: " << glGetString(GL_RENDERER) << endl;
+	cout << "Our shader version is: " << glGetString(GL_SHADING_LANGUAGE_VERSION) << endl;
+	GLint exts;
+	glGetIntegerv(GL_NUM_EXTENSIONS, &exts);
+	cout << "We have `" << exts << "` extensions" << endl;
+	
+	glEnable(GL_DEBUG_OUTPUT);
+	glDebugMessageCallback(&ogl_debug_error_callback, NULL);
+	glDebugMessageControl(GL_DONT_CARE, GL_DONT_CARE, GL_DEBUG_SEVERITY_NOTIFICATION, 0, 0, GL_FALSE);
+	
+	glViewport(0, 0, 800, 600);
+	glClearColor(0.25f, 0.25f, 0.25f, 1);
+	glEnable(GL_CULL_FACE);
+	glCullFace(GL_BACK);
+	glEnable(GL_MULTISAMPLE);
+	glEnable(GL_DEPTH_TEST);
+	glDepthFunc(GL_LEQUAL);
+	
+	
+	static float VERTS[] = {
+		0, 1,
+		0, 0,
+		1, 1,
+		1, 0
+	};
+	
+	static float TEXCS[] = {
+		0, 1,
+		0, 0,
+		1, 1,
+		1, 0
+	};
+	
+	static uint32_t INDICES[] = {
+		0, 1, 2, 2, 1, 3
+	};
+	
+	GLuint vao;
+	GLuint vbo_0;
+	GLuint vbo_1;
+	GLuint ibo;
+	
+	glGenVertexArrays(1, &vao);
+	glBindVertexArray(vao);
+		glGenBuffers(1, &vbo_0);
+		glBindBuffer(GL_ARRAY_BUFFER, vbo_0);
+			glBufferData(GL_ARRAY_BUFFER, 8 * 4, VERTS, GL_STATIC_DRAW);
+			glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, 0);
+		glBindBuffer(GL_ARRAY_BUFFER, 0);
+		glEnableVertexAttribArray(0);
+		
+		glGenBuffers(1, &vbo_1);
+		glBindBuffer(GL_ARRAY_BUFFER, vbo_1);
+			glBufferData(GL_ARRAY_BUFFER, 8 * 4, TEXCS, GL_STATIC_DRAW);
+			glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 0, 0);
+		glBindBuffer(GL_ARRAY_BUFFER, 0);
+		glEnableVertexAttribArray(1);
+		
+		glGenBuffers(1, &ibo);
+		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ibo);
+			glBufferData(GL_ELEMENT_ARRAY_BUFFER, 6 * 4, INDICES, GL_STATIC_DRAW);
+	glBindVertexArray(0);
+	
+	while(glfwWindowShouldClose(glfw_window) == 0) {
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+		
+		glBindVertexArray(vao);
+			glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+		glBindVertexArray(0);
+	
+		glfwSwapBuffers(glfw_window);
+		glfwPollEvents();
+	}
+	
+	// TODO: clean up
+	
+	glfwDestroyWindow(glfw_window);
+	glfwTerminate();
+	
+	return 0;
+}
+```
