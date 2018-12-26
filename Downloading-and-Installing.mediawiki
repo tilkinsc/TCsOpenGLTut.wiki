@@ -1,0 +1,65 @@
+[[Home]] / [[Downloading and Installing_Discuss|Discuss]] / [[Downloading and Installing_Ask|Ask]]
+__TOC__
+
+This tutorial uses GLM for maths, GLEW for extension wrangling, and GLFW for windows.
+
+=Windows=
+* Grab the latest copy of GLM [https://github.com/g-truc/glm/tags Here]
+* Grab the latest copy of GLFW [https://www.glfw.org/download.html Here]
+* Grab the latest copy of GLEW [https://github.com/nigels-com/glew/releases Here]
+
+==Building and Configuring GLM==
+
+===GLM===
+
+====Building====
+After grabbing GLM, we need to configure it and install it. Open up a command window as administrator (important). It will install to Program Files (x86). You will need cmake if you don't have it.
+
+```batch
+cd libglm-x.x.x
+cmake -G "MinGW Makefiles"
+make -j4
+make -j4 install
+```
+
+Copy the folder glm to your include folder inside of `mingw/include` or project, however you prefer it. I prefer to install it globally for all projects that will depend on it in the future. Inside of `build/glm` you will find the outputted `libglm_shared.dll.a`, `libglm_shared.dll`, and `libglm_static.a`. Copy these inside of `mingw/lib` or project, again however you prefer.
+
+====Linking====
+You should link against `libglm_static.a` for best results.
+
+===GLEW===
+
+====Building====
+After grabbing GLEW, we need to configure it and install it. Open up a command window.
+
+```batch
+cd libglew-x.x.x
+cmake -G "MinGW Makefiles" /build
+make -j4
+make install -j4
+```
+
+Copy the `glew32.dll` from bin, `libglew32.dll.a` from lib, and `libglew32.a` from lib to `mingw/lib` or `mingw/bin` (for the dll) or your project, however you prefer it. I prefer to install it globally for all projects that will depend on it in the future. Copy the `include/GL` include folder to `mingw/include` or project, again however you prefer.
+
+====Linking====
+You should link against `libglew32.a` for best results.
+
+===GLFW===
+
+====Building====
+After grabbing GLEW, we need to configure it and install it. Open up a command window.
+
+```batch
+cd libglfw-x.x.x
+cmake -G "MinGW Makefiles"
+make -j4
+make install -j4
+```
+
+Copy the `libglfw3.a` from src to `mingw/lib` or your project, however you prefer it. I prefer to install it globally for all projects that will depend on it in the future. Copy the `include/GLFW` include folder to `mingw/include` or project, again however you prefer.
+
+====Linking====
+You should link against `libglfw3.a` for best results.
+
+=Linux=
+Use your package manager instead.
