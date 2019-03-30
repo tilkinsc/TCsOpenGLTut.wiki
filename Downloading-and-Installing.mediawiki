@@ -1,4 +1,6 @@
-[[Home]] / [[Downloading and Installing_Discuss|Discuss]] / [[Downloading and Installing_Ask|Ask]]
+[[Home]] / [[What is opengl?|Prev]] / [[Context and Window Creation|Next]]  
+
+[[Downloading and Installing_Discuss|Discuss]] / [[Downloading and Installing_Ask|Ask]]
 __TOC__
 
 This tutorial uses GLM for maths, GLEW for extension wrangling, and GLFW for windows.
