@@ -1,4 +1,6 @@
-[[Home]] / [[What is opengl?_Discuss|Discuss]] / [[What is opengl?_Ask|Ask]] / [[Home|Prev]] / [[Downloading and Installing|Next]]
+[[Home]] / [[What is opengl?_Discuss|Discuss]] / [[What is opengl?_Ask|Ask]]
+
+[[Home|Prev]] / [[Downloading and Installing|Next]]  
 __TOC__
 
 =Who is OpenGL?=
