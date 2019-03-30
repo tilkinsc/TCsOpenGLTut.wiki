@@ -5,7 +5,10 @@ __TOC__
 OpenGL was made by [https://www.khronos.org/ Khronos Group] in June 30, 1992 for CAD, Hardware Accelerated Graphics, and other graphical reasons. [https://en.wikipedia.org/wiki/OpenGL (See More)]
 
 =What is OpenGL?=
-[https://www.opengl.org/ OpenGL] is a graphics library API, which goes one step up from Vulkan and two steps above hardware interaction. It is a state-based library, which means things happen in the context of whatever the engine is programmed to, at the time you tell it to do something. Think of it as switching modes on and off.
+[https://www.opengl.org/ OpenGL] is a graphics library API, which goes one step up from [https://www.khronos.org/vulkan/ Vulkan] and two steps above hardware interaction. It is a state-based library, which means things happen in the context of whatever the engine is programmed to, at the time you tell it to do something. Think of it as switching modes on and off.
+
+=When to use OpenGL?=
+You should only use OpenGL when you want to make a game engine or something very specific that a game engine doesn't already have. It takes a lot of start up time to make OpenGL projects. So you need to weigh your time, ability, purpose, and benefits.
 
 =Which version should I use?=
 Deprecated OpenGL ends at OpenGL version 3.2 and the current version is at least 4.5, however, all graphics cards are made different, loaded with different versions of OpenGL. Therefore, all graphics cards support different things especially when it comes to manufacturer specific extensions on the API (common-method hardware-accelerated offloading, backwards compatibility, kernel driver software implementations of newer-version hardware-accelerated features for compatibility). OpenGL provides both the deprecated and the latest-of-hardware versions. There are 3 states of a selected OpenGL version called profiles: Debug, Core, and Compatibility.
