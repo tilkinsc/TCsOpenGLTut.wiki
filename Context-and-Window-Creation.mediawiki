@@ -1,7 +1,11 @@
-[[Home]] / [[Context and Window Creation_Discuss|Discuss]] / [[Context and Window Creation_Ask|Ask]]
+[[Home]] / [[Downloading and Installing|Prev]] / [[GLEW|Next]]  
+
+[[Context and Window Creation_Discuss|Discuss]] / [[Context and Window Creation_Ask|Ask]]
 __TOC__
 
 We will be using GLFW here to create an OpenGL context and a window. A tutorial already exists [https://www.glfw.org/docs/latest/quick.html Here], but this tutorial is detailing them in actual code.
+
+GLFW API can be found [https://www.glfw.org/docs/latest/modules.html Here].
 
 =Includes=
 GLFW can be included by:
@@ -9,4 +13,3 @@ GLFW can be included by:
 #include "GLFW/glfw3.h"
 ```
 
-GLFW API can be found [https://www.glfw.org/docs/latest/modules.html Here].
