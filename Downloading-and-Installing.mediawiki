@@ -15,24 +15,17 @@ This tutorial uses GLM for maths, GLEW for extension wrangling, and GLFW for win
 ===GLM===
 
 ====Building====
-After grabbing GLM, we need to configure it and install it. Open up a command window as administrator (important). It will install to Program Files (x86). You will need cmake if you don't have it.
+After grabbing GLM, we need to install it. It is a header-only library.
 
-```batch
-cd libglm-x.x.x
-cmake -G "MinGW Makefiles"
-make -j4
-make -j4 install
-```
-
-Copy the folder glm to your include folder inside of `mingw/include` or project, however you prefer it. I prefer to install it globally for all projects that will depend on it in the future. Inside of `build/glm` you will find the outputted `libglm_shared.dll.a`, `libglm_shared.dll`, and `libglm_static.a`. Copy these inside of `mingw/lib` or project, again however you prefer.
+Copy the folder glm to your include folder inside of `mingw/include` or project, however you prefer it. I prefer to install it globally for all projects that will depend on it in the future.
 
 ====Linking====
-You should link against `libglm_static.a` for best results.
+It is a header-only library.
 
 ===GLEW===
 
 ====Building====
-After grabbing GLEW, we need to configure it and install it. Open up a command window.
+After grabbing GLEW, we need to configure and install it. Open up a command window.
 
 ```batch
 cd libglew-x.x.x
@@ -49,7 +42,7 @@ You should link against `libglew32.a` for best results.
 ===GLFW===
 
 ====Building====
-After grabbing GLEW, we need to configure it and install it. Open up a command window.
+After grabbing GLFW, we need to configure it and install it. Open up a command window.
 
 ```batch
 cd libglfw-x.x.x
@@ -72,9 +65,9 @@ Use the following test program. No matter how you set up your headers (globally 
 Screen Shot: http://prntscr.com/lzozkg
 
 ```C++
-
 #include <iostream>
 #include <fstream>
+#include <stdio.h>
 
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
