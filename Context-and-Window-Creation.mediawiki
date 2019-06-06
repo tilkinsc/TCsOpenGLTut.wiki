@@ -3,7 +3,7 @@
 [[Context and Window Creation_Discuss|Discuss]] / [[Context and Window Creation_Ask|Ask]]
 __TOC__
 
-We will be using GLEW and GLFW here to create an OpenGL context and a window. The GLEW side of tutorial already exists [https://www.glfw.org/docs/latest/quick.html Here], but this tutorial is detailing them in actual code.
+You will be using GLEW and GLFW here to create an OpenGL context and a window. The GLEW side of tutorial already exists [https://www.glfw.org/docs/latest/quick.html Here], but this tutorial is detailing them in actual code.
 
 GLFW API can be found [https://www.glfw.org/docs/latest/modules.html Here].
 
@@ -18,13 +18,129 @@ GLFW can be included by:
 #include "GLFW/glfw3.h"
 ```
 
-GLM can be included by:
-```C++
-#include <glm/glm.hpp>
-#include <glm/ext.hpp>
-```
-
-The order of includes matter for GLEW and GLFW! Always put GLEW first as GLFW may aim to overwrite some thing defined in GLEW! You could make a local header exclusively for these two includes, as this may save headache in the long run. glm doesn't care as long as it is included.
+The order of includes matter for GLEW and GLFW! Always put GLEW first as GLFW may aim to overwrite some thing defined in GLEW! You could make a local header exclusively for these two includes, as this may save headaches in the long run. GLEW is not used in this page.
 
 =Functions Used=
+{| class="wikitable"
+! style="text-align: center; font-weight:bold;" | Return
+! style="font-weight:bold;" | Function Prototype
+|-
+| style="font-style:italic;" | ''GLFWerrorfun''
+| [https://www.glfw.org/docs/3.0/group__error.html#gaa5d796c3cf7c1a7f02f845486333fb5f glfwSetErrorCallback('''''GLFWerrorfun''''' ''glfw_error_callback'');]
+|-
+| style="font-style:italic;" | ''boolean-int''
+| [https://www.glfw.org/docs/latest/group__init.html#ga317aac130a235ab08c6db0834907d85e glfwInit('''''void''''');]
+|-
+| style="font-style:italic;" | ''void''
+| [https://www.glfw.org/docs/latest/group__window.html#ga7d9c8c62384b1e2821c4dc48952d2033 glfwWindowHint('''''int''''' ''hint'', '''''int''''' ''value'');]
+|-
+| style="font-style:italic;" | ''GLFWwindow*''
+| [https://www.glfw.org/docs/latest/group__window.html#ga5c336fddf2cbb5b92f65f10fb6043344 glfwCreateWindow('''''int''''' ''width'', '''''int''''' ''height'', '''''const char*''''' ''title'', '''''GLFWmonitor'''*'' ''monitor'', '''''GLFWwindow'''*'' ''share'');]
+|-
+| style="font-style:italic;" | ''void''
+| [https://www.glfw.org/docs/latest/group__context.html#ga1c04dc242268f827290fe40aa1c91157 glfwMakeContextCurrent('''''GLFWwindow'''*'' ''window'');]
+|-
+| style="font-style:italic;" | ''void''
+| [https://www.glfw.org/docs/latest/group__context.html#ga6d4e0cdf151b5e579bd67f13202994ed glfwSwapInterval('''''int''''' ''interval'');]
+|-
+| style="font-style:italic;" | ''boolean-int''
+| [https://www.glfw.org/docs/latest/group__window.html#ga24e02fbfefbb81fc45320989f8140ab5 glfwWindowShouldClose('''''GLFWwindow'''*'' ''window'');]
+|-
+| style="font-style:italic;" | ''void''
+| [https://www.glfw.org/docs/3.0/group__context.html#ga15a5a1ee5b3c2ca6b15ca209a12efd14 glfwSwapBuffers('''''GLFWwindow'''*'' ''window'');]
+|-
+| style="font-style:italic;" | ''void''
+| [https://www.glfw.org/docs/latest/group__window.html#ga37bd57223967b4211d60ca1a0bf3c832 glfwPollEvents('''''void''''');]
+|-
+| style="font-style:italic;" | ''void''
+| [https://www.glfw.org/docs/latest/group__window.html#gacdf43e51376051d2c091662e9fe3d7b2 glfwDestroyWindow('''''GLFWwindow'''*'' ''window'');]
+|-
+| style="font-style:italic;" | ''void''
+| [https://www.glfw.org/docs/latest/group__init.html#gaaae48c0a18607ea4a4ba951d939f0901 glfwTerminate('''''void''''');]
+|}
 
+
+
+=glfwSetErrorCallback Callback=
+GLFW supports an error callback that is set up with [https://www.glfw.org/docs/3.0/group__error.html#gaa5d796c3cf7c1a7f02f845486333fb5f '''''GLFWerrorfun''''' glfwSetErrorCallback('''''GLFWerrorfun''''' ''glfw_error_callback'');] The goal for this error callback is to be enabled early so mismatched parameters, to the other function calls after it, are set up to notify you of the error.
+
+```C++
+void glfw_error_callback(int error, const char* desc) {
+	fprintf(stderr, "GLFW Error(%i): %s\n", desc);
+}
+```
+
+=Main Function & GLFW Debug/Init Setup=
+To set up GLFW, first you should enable the error callback. You can do this by giving it to a glfwSetErrorCallback function. Lastly, you should create an if statement to check against whether or not glfwInit() could initiate glfw's context. A simple print and return should suffice.
+
+```C++
+int main(int argc, char** argv)
+{
+	glfwSetErrorCallback(glfw_error_callback);
+	if(!glfwInit()) {
+		fputs("GLFW could not initialize.\n", stderr);
+		return EXIT_FAILURE;
+	}
+```
+
+=Window Hints=
+GLFW window hints do just that. They give hints to the library as to what you want. The first parameter in [https://www.glfw.org/docs/latest/group__window.html#ga7d9c8c62384b1e2821c4dc48952d2033 glfwWindowHint('''''int''''' ''hint'', '''''int''''' ''value'');] is a constant or define, which specifies the hint. The second parameter determines the value, which can be either a constant or define.
+
+Here you will do as many hints as you need. The ones shown below are setting up the opengl context as well as the window configuration. See the link to [https://www.glfw.org/docs/latest/group__window.html#ga7d9c8c62384b1e2821c4dc48952d2033 glfwWindowHint] for more information. So far the example selects `''at least'' opengl ''core profile'' version ''4''.''0''`. This means no legacy functions can intermix into our workspace, as legacy and deprecated functions should be left to die. Always use the latest version that you can use. The example also disables the window being resizable, but more importantly sets the sampling to 16 so there is actually decent rendering later on. It is more performance intensive to do this, however.
+
+```C++
+	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT,	GLFW_TRUE);
+	glfwWindowHint(GLFW_OPENGL_PROFILE,		GLFW_OPENGL_CORE_PROFILE);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR,	4);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR,	0);
+	glfwWindowHint(GLFW_RESIZABLE,			GLFW_FALSE);
+	glfwWindowHint(GLFW_SAMPLES,			16);
+```
+
+=Creating Context & Window=
+A glfw window created by [https://www.glfw.org/docs/latest/group__window.html#ga5c336fddf2cbb5b92f65f10fb6043344 glfwCreateWindow('''''int''''' ''width'', '''''int''''' ''height'', '''''const char*''''' ''title'', '''''GLFWmonitor'''*'' ''monitor'', '''''GLFWwindow'''*'' ''share'');] contains the opengl context. You will need to make the context current/is using before the opengl functions become available to you. Only one context per thread can be current at any one point. A context can NOT be shared between threads. To do this, use [https://www.glfw.org/docs/latest/group__context.html#ga1c04dc242268f827290fe40aa1c91157 glfwMakeContextCurrent('''''GLFWwindow'''*'' ''window'');]
+
+In this example, a local pointer variable named glfw_window is created to hold the value of the call to glfwCreateWindow. The first two parameters are the width and height of the window, followed by the title. The last two parameters can be ignored, as they are for special cases not handled in this specific page. After the window and context have been make, the context is make current by passing the local variable glf_window to glfwMakeContextCurrent. OpenGL functions have now become available for use.
+
+```C++
+	GLFWwindow* glfw_window;
+	glfw_window = glfwCreateWindow(800, 600, "First Window", NULL, NULL);
+	glfwMakeContextCurrent(glfw_window);
+```
+
+=VSYNC=
+Vertical synchronization is important. Your game should not be reliant on Frames Per Second (FPS). There are many tricks to help you achieve this goal. As far as rendering goes, it is a bad idea. As far as game elements go, this can be negligible if so desired. In order to set vsync to on, use [https://www.glfw.org/docs/latest/group__context.html#ga6d4e0cdf151b5e579bd67f13202994ed glfwSwapInterval('''''int''''' ''interval'');]
+
+An interval value of 1 will suffice. Visit the link to find out more, but it is not worth the read.
+
+```C++
+	glfwSwapInterval(1);
+```
+
+=Main While Loop & Double Buffering=
+Your main while loop runs once per frame. Inside this while loop consist of a few different glfw specific functions. The while loop condition should be 1 when active and 0 when exit program. Utilize [https://www.glfw.org/docs/latest/group__window.html#ga24e02fbfefbb81fc45320989f8140ab5 glfwWindowShouldClose('''''GLFWwindow'''*'' ''window'');] for this. Each frame needs a buffer to write to, but to active double buffering you should swap your buffers you draw to. Buffers are just pixel areas to draw to. The currently displayed buffer is usually the one the user is currently seeing, however, we draw to the back buffer, which the user doesn't see until the next frame. To swap the buffers, utilize [https://www.glfw.org/docs/3.0/group__context.html#ga15a5a1ee5b3c2ca6b15ca209a12efd14 glfwSwapBuffers('''''GLFWwindow'''*'' ''window'');] GLFW operates off of events. Events are callbacks that do stuff when some stuff happens. For example, key press or window resize. You are given the holy divine power to call these events in batch by utilizing [https://www.glfw.org/docs/latest/group__window.html#ga37bd57223967b4211d60ca1a0bf3c832 glfwPollEvents('''''void''''');]
+
+Since glfwWindowShouldClose returns 0 because the window was never asked to be closed, the value will need to be inverted using ! to satisify the while loop. The function takes in the window in question. After you call glfwPollEvents, your for loop is synchronized with the next frame's start, so it is wise to call glfwSwapBuffers before this. glfwSwapBuffers takes in the window in question to swap its buffer.
+
+```C++
+	while(!glfwWindowShouldClose(glfw_window)) {
+		// opengl and game logic go here
+		
+		glfwSwapBuffers(glfw_window);
+		glfwPollEvents();
+		
+		// opengl and game logic rarely if at all go here
+	}
+```
+
+=Cleaning Up=
+Cleaning up at the end is important, but in case you do not do this, the operating system should take care of it all. Do it anyways. Utilize the function [https://www.glfw.org/docs/latest/group__window.html#gacdf43e51376051d2c091662e9fe3d7b2 glfwDestroyWindow('''''GLFWwindow'''*'' ''window'');] to destroy a singular window and its context. Utilize [https://www.glfw.org/docs/latest/group__init.html#gaaae48c0a18607ea4a4ba951d939f0901 glfwTerminate('''''void''''');] to terminate GLFW entirely. You can glfwInit after this, if you need to for some reason.
+
+```C++
+	glfwDestroyWindow(glfw_window);
+	glfwTerminate();
+}
+```
+
+=Link To Example=
+[https://github.com/tilkinsc/TCsOpenGLTut/tree/master/Context%20and%20Window%20Creation Context and Window Creation]
