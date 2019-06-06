@@ -3,13 +3,28 @@
 [[Context and Window Creation_Discuss|Discuss]] / [[Context and Window Creation_Ask|Ask]]
 __TOC__
 
-We will be using GLFW here to create an OpenGL context and a window. A tutorial already exists [https://www.glfw.org/docs/latest/quick.html Here], but this tutorial is detailing them in actual code.
+We will be using GLEW and GLFW here to create an OpenGL context and a window. The GLEW side of tutorial already exists [https://www.glfw.org/docs/latest/quick.html Here], but this tutorial is detailing them in actual code.
 
 GLFW API can be found [https://www.glfw.org/docs/latest/modules.html Here].
 
 =Includes=
+GLEW can be included by:
+```C++
+#include "GL/glew.h"
+```
+
 GLFW can be included by:
 ```C++
 #include "GLFW/glfw3.h"
 ```
+
+GLM can be included by:
+```C++
+#include <glm/glm.hpp>
+#include <glm/ext.hpp>
+```
+
+The order of includes matter for GLEW and GLFW! Always put GLEW first as GLFW may aim to overwrite some thing defined in GLEW! You could make a local header exclusively for these two includes, as this may save headache in the long run. glm doesn't care as long as it is included.
+
+=Functions Used=
 
