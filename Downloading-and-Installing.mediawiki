@@ -17,7 +17,7 @@ This tutorial uses GLM for maths, GLEW for extension wrangling, and GLFW for win
 ====Building====
 After grabbing GLM, we need to install it. It is a header-only library.
 
-Copy the folder glm to your include folder inside of `mingw/include` or project, however you prefer it. I prefer to install it globally for all projects that will depend on it in the future.
+Copy the folder glm to your include folder inside of `gcc/include` or local project, however you prefer it. I prefer to install it globally for all projects that will depend on it in the future.
 
 ====Linking====
 It is a header-only library.
